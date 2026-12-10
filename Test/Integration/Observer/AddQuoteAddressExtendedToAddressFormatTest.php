@@ -19,6 +19,7 @@ use Magento\Quote\Test\Fixture\AddProductToCart as AddProductToCartFixture;
 use Magento\Quote\Test\Fixture\GuestCart as GuestCartFixture;
 use Magento\Sales\Model\Order;
 use Magento\Sales\Model\Order\Address\Renderer;
+use Magento\Store\Model\ScopeInterface;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\DataFixture;
 use Magento\TestFramework\Fixture\DataFixtureStorageManager;
@@ -69,7 +70,7 @@ class AddQuoteAddressExtendedToAddressFormatTest extends TestCase
         $this->rememberExtendedRows();
         $scopeConfig = Bootstrap::getObjectManager()->get(MutableScopeConfigInterface::class);
         foreach (self::TEMPLATES as $path => $template) {
-            $this->originalTemplates[$path] = $scopeConfig->getValue($path, 'store', 'default');
+            $this->originalTemplates[$path] = $scopeConfig->getValue($path, ScopeInterface::SCOPE_STORE, 'default');
             $scopeConfig->setValue($path, $template, 'store', 'default');
         }
     }
