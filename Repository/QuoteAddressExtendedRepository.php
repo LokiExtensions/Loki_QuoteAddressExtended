@@ -111,7 +111,7 @@ class QuoteAddressExtendedRepository
             $this->resource->save($quoteAddressExtended);
         } catch (Exception $exception) {
             throw new CouldNotSaveException(
-                __('Could not save the extended quote address data: %1', $exception->getMessage()),
+                __('Could not save the extended quote address data.'),
                 $exception
             );
         }

@@ -181,16 +181,20 @@ class QuoteAddressExtendedRepositoryTest extends TestCase
         $this->assertSame(42, $quoteAddressExtended->getQuoteAddressId());
     }
 
-    public function testSaveWrapsExceptions(): void
+    public function testSaveReportsGenericMessageAndPreservesCause(): void
     {
         $resource = $this->createMock(QuoteAddressExtendedResource::class);
-        $resource->method('save')->willThrowException(new \Exception('Database error'));
+        $cause = new \Exception('Database error');
+        $resource->method('save')->willThrowException($cause);
         $repository = $this->createRepository($resource);
 
-        $this->expectException(CouldNotSaveException::class);
-        $this->expectExceptionMessage('Database error');
-
-        $repository->save($repository->create());
+        try {
+            $repository->save($repository->create());
+            $this->fail('Expected the save to fail.');
+        } catch (CouldNotSaveException $exception) {
+            $this->assertSame('Could not save the extended quote address data.', $exception->getMessage());
+            $this->assertSame($cause, $exception->getPrevious());
+        }
     }
 
     public function testDeleteWrapsExceptions(): void
