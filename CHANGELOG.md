@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 28 December 2026
+### Fixed
+- Show a generic error when extended quote address data cannot be saved at checkout.
+
 ## [1.0.0] - 16 November 2026
 ### Fixed
 - Log the exception object when copying extended values fails
